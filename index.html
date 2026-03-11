@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juli & Nico · 11 de Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f5f0e8;
+    --beige: #e8dcc8;
+    --sepia: #c9a97a;
+    --sepia-dark: #a07848;
+    --earth: #7a5c3a;
+    --bark: #4a3520;
+    --smoke: #ede8df;
+    --text: #3a2d1e;
+    --text-light: #7a6a55;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--ivory);
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .hero-floral-top {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, 90vw);
+    opacity: 0.55;
+  }
+
+  .hero-floral-bottom {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    width: min(600px, 90vw);
+    opacity: 0.55;
+  }
+
+  .hero-floral-left {
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    width: 280px;
+    opacity: 0.3;
+  }
+
+  .hero-floral-right {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    width: 280px;
+    opacity: 0.3;
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 1.6s ease both;
+  }
+
+  .hero-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--sepia-dark);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    color: var(--bark);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-names em {
+    font-style: italic;
+    color: var(--sepia-dark);
+  }
+
+  .hero-ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--sepia);
+    display: block;
+    margin: 8px 0;
+  }
+
+  .hero-date {
+    margin-top: 32px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--text-light);
+    text-transform: uppercase;
+  }
+
+  .hero-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--sepia), transparent);
+    margin: 28px auto 0;
+    animation: fadeIn 2s 1s both;
+  }
+
+  /* ── COUNTDOWN ── */
+  .countdown-section {
+    background: var(--bark);
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .countdown-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 5vw, 60px);
+    flex-wrap: wrap;
+  }
+
+  .countdown-item {
+    text-align: center;
+  }
+
+  .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1;
+  }
+
+  .countdown-unit {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: clamp(60px, 10vw, 120px) clamp(20px, 8vw, 100px);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--sepia-dark);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-tag::before, .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--beige);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--bark);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--sepia-dark);
+  }
+
+  /* ── EVENTO ── */
+  .event-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .event-grid { grid-template-columns: 1fr; }
+  }
+
+  .event-card {
+    background: var(--smoke);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--sepia);
+  }
+
+  .event-card-type {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--sepia-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .event-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--bark);
+    margin-bottom: 12px;
+  }
+
+  .event-card-detail {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+  }
+
+  .event-card-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--sepia);
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  .map-container {
+    margin-top: 12px;
+    border: none;
+    width: 100%;
+    height: 200px;
+    filter: sepia(40%) contrast(0.9);
+  }
+
+  /* ── ALBUM ── */
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 6px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 500px) {
+    .album-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .album-item {
+    overflow: hidden;
+    background: var(--beige);
+    position: relative;
+    cursor: pointer;
+  }
+
+  .album-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .album-item img {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    object-fit: cover;
+  }
+
+  .album-item:not(:first-child) {
+    aspect-ratio: 1;
+  }
+
+  .album-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.6s ease;
+    filter: sepia(20%);
+  }
+
+  .album-item:hover img {
+    transform: scale(1.04);
+    filter: sepia(0%);
+  }
+
+  .album-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--beige);
+    color: var(--sepia);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .album-item:first-child .album-placeholder {
+    aspect-ratio: unset;
+    min-height: 300px;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,10,0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    filter: sepia(10%);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: var(--beige);
+    font-size: 2rem;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    line-height: 1;
+    background: none;
+    border: none;
+  }
+
+  /* ── FORMS ── */
+  .forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 700px) {
+    .forms-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-card {
+    background: var(--smoke);
+    padding: 40px 36px;
+  }
+
+  .form-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--bark);
+    margin-bottom: 8px;
+  }
+
+  .form-card-sub {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sepia-dark);
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--ivory);
+    border: 1px solid var(--beige);
+    border-radius: 0;
+    padding: 12px 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--sepia);
+  }
+
+  .form-textarea { resize: vertical; min-height: 90px; }
+
+  .form-btn {
+    width: 100%;
+    background: var(--bark);
+    color: var(--ivory);
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 8px;
+  }
+
+  .form-btn:hover { background: var(--earth); }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--sepia-dark);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--ivory);
+    font-weight: 300;
+  }
+
+  .footer-date {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .footer-heart {
+    color: var(--sepia);
+    font-size: 1.2rem;
+    display: block;
+    margin: 20px auto 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 48px);
+    padding: 18px 20px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--beige);
+    transition: all 0.4s;
+  }
+
+  nav a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--sepia-dark); }
+
+  /* ── SVG FLORAL ── */
+  .floral-divider {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 0;
+    opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── FULL WIDTH SECTIONS ── */
+  .full-section {
+    background: var(--smoke);
+    padding: clamp(60px, 10vw, 100px) clamp(20px, 8vw, 100px);
+  }
+
+  .full-section > * {
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .full-section .section-tag,
+  .full-section .section-title {
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* album full-section override */
+  .album-full {
+    max-width: 1060px;
+    margin: 40px auto 0;
+  }
+
+  .forms-full {
+    max-width: 1060px;
+    margin: 40px auto 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#evento">El Día</a>
+  <a href="#album">Fotos</a>
+  <a href="#asistencia">Asistencia</a>
+  <a href="#musica">Música</a>
+  <a href="#menu">Menú</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+
+  <!-- Floral SVG top -->
+  <svg class="hero-floral-top" viewBox="0 0 600 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.7">
+      <ellipse cx="300" cy="20" rx="4" ry="4" fill="#c9a97a"/>
+      <path d="M300 24 Q285 60 260 80 Q240 95 220 88" stroke="#c9a97a" stroke-width="1" fill="none"/>
+      <path d="M300 24 Q315 60 340 80 Q360 95 380 88" stroke="#c9a97a" stroke-width="1" fill="none"/>
+      <path d="M260 80 Q245 100 230 110 Q215 118 200 114" stroke="#a07848" stroke-width="0.8" fill="none"/>
+      <path d="M340 80 Q355 100 370 110 Q385 118 400 114" stroke="#a07848" stroke-width="0.8" fill="none"/>
+      <path d="M220 88 Q200 105 185 120 Q170 130 155 126" stroke="#a07848" stroke-width="0.7" fill="none"/>
+      <path d="M380 88 Q400 105 415 120 Q430 130 445 126" stroke="#a07848" stroke-width="0.7" fill="none"/>
+      <!-- leaves -->
+      <ellipse cx="250" cy="72" rx="12" ry="5" fill="#c9a97a" opacity="0.4" transform="rotate(-30 250 72)"/>
+      <ellipse cx="350" cy="72" rx="12" ry="5" fill="#c9a97a" opacity="0.4" transform="rotate(30 350 72)"/>
+      <ellipse cx="215" cy="100" rx="10" ry="4" fill="#a07848" opacity="0.35" transform="rotate(-45 215 100)"/>
+      <ellipse cx="385" cy="100" rx="10" ry="4" fill="#a07848" opacity="0.35" transform="rotate(45 385 100)"/>
+      <!-- small flowers -->
+      <circle cx="155" cy="126" r="6" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <circle cx="155" cy="126" r="2" fill="#c9a97a"/>
+      <circle cx="445" cy="126" r="6" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <circle cx="445" cy="126" r="2" fill="#c9a97a"/>
+      <circle cx="200" cy="114" r="5" fill="none" stroke="#a07848" stroke-width="0.8"/>
+      <circle cx="200" cy="114" r="2" fill="#a07848"/>
+      <circle cx="400" cy="114" r="5" fill="none" stroke="#a07848" stroke-width="0.8"/>
+      <circle cx="400" cy="114" r="2" fill="#a07848"/>
+      <!-- Center flower -->
+      <circle cx="300" cy="20" r="10" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <ellipse cx="300" cy="10" rx="4" ry="7" fill="#c9a97a" opacity="0.5"/>
+      <ellipse cx="310" cy="14" rx="4" ry="7" fill="#c9a97a" opacity="0.4" transform="rotate(72 310 14)"/>
+      <ellipse cx="308" cy="26" rx="4" ry="7" fill="#c9a97a" opacity="0.4" transform="rotate(144 308 26)"/>
+      <ellipse cx="292" cy="26" rx="4" ry="7" fill="#c9a97a" opacity="0.4" transform="rotate(216 292 26)"/>
+      <ellipse cx="290" cy="14" rx="4" ry="7" fill="#c9a97a" opacity="0.4" transform="rotate(288 290 14)"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-label">Se casan</p>
+    <div class="hero-names">
+      <em>Juli</em>
+      <span class="hero-ampersand">&</span>
+      <em>Nico</em>
+    </div>
+    <p class="hero-date">11 · IV · 2026</p>
+  </div>
+
+  <div class="hero-line"></div>
+
+  <!-- Floral SVG bottom (mirrored) -->
+  <svg class="hero-floral-bottom" viewBox="0 0 600 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.7">
+      <ellipse cx="300" cy="20" rx="4" ry="4" fill="#c9a97a"/>
+      <path d="M300 24 Q285 60 260 80 Q240 95 220 88" stroke="#c9a97a" stroke-width="1" fill="none"/>
+      <path d="M300 24 Q315 60 340 80 Q360 95 380 88" stroke="#c9a97a" stroke-width="1" fill="none"/>
+      <path d="M260 80 Q245 100 230 110 Q215 118 200 114" stroke="#a07848" stroke-width="0.8" fill="none"/>
+      <path d="M340 80 Q355 100 370 110 Q385 118 400 114" stroke="#a07848" stroke-width="0.8" fill="none"/>
+      <path d="M220 88 Q200 105 185 120 Q170 130 155 126" stroke="#a07848" stroke-width="0.7" fill="none"/>
+      <path d="M380 88 Q400 105 415 120 Q430 130 445 126" stroke="#a07848" stroke-width="0.7" fill="none"/>
+      <ellipse cx="250" cy="72" rx="12" ry="5" fill="#c9a97a" opacity="0.4" transform="rotate(-30 250 72)"/>
+      <ellipse cx="350" cy="72" rx="12" ry="5" fill="#c9a97a" opacity="0.4" transform="rotate(30 350 72)"/>
+      <circle cx="155" cy="126" r="6" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <circle cx="155" cy="126" r="2" fill="#c9a97a"/>
+      <circle cx="445" cy="126" r="6" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <circle cx="445" cy="126" r="2" fill="#c9a97a"/>
+      <circle cx="300" cy="20" r="10" fill="none" stroke="#c9a97a" stroke-width="0.8"/>
+      <ellipse cx="300" cy="10" rx="4" ry="7" fill="#c9a97a" opacity="0.5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-section">
+  <p class="countdown-label">Faltan</p>
+  <div class="countdown-grid">
+    <div class="countdown-item">
+      <div class="countdown-number" id="days">--</div>
+      <div class="countdown-unit">Días</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="hours">--</div>
+      <div class="countdown-unit">Horas</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="minutes">--</div>
+      <div class="countdown-unit">Minutos</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="seconds">--</div>
+      <div class="countdown-unit">Segundos</div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTO -->
+<div id="evento" class="full-section">
+  <p class="section-tag">El gran día</p>
+  <h2 class="section-title"><em>11 de Abril</em>, 2026</h2>
+
+  <div class="event-grid fade-in-up">
+    <div class="event-card">
+      <p class="event-card-type">Ceremonia</p>
+      <p class="event-card-name">Capilla de Nuestra Señora<br>del Rosario de San Nicolás</p>
+      <p class="event-card-detail">
+        Te esperamos para compartir el momento más importante de nuestra unión.<br>
+        Puntualidad, por favor 🤍
+      </p>
+      <p class="event-card-time">17:00 hs</p>
+      <iframe
+        class="map-container"
+        src="https://maps.google.com/maps?q=-26.8383,-65.2176&z=16&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <p style="font-size:0.7rem;color:var(--text-light);margin-top:8px;">
+        <a href="https://maps.app.goo.gl/aQ6t21g4S4cB1Yi76" target="_blank" style="color:var(--sepia-dark);text-decoration:none;letter-spacing:0.1em;">↗ Abrir en Google Maps</a>
+      </p>
+    </div>
+
+    <div class="event-card">
+      <p class="event-card-type">Recepción</p>
+      <p class="event-card-name">Salón Loma Escondida</p>
+      <p class="event-card-detail">
+        Después de la ceremonia, nos encontramos para festejar juntos con cena, baile y brindis.
+      </p>
+      <p class="event-card-time">18:00 hs · hasta las 02:00 am</p>
+      <iframe
+        class="map-container"
+        src="https://maps.google.com/maps?q=-26.8500,-65.2100&z=16&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <p style="font-size:0.7rem;color:var(--text-light);margin-top:8px;">
+        <a href="https://maps.app.goo.gl/yC9V83rvdPN734n86" target="_blank" style="color:var(--sepia-dark);text-decoration:none;letter-spacing:0.1em;">↗ Abrir en Google Maps</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ALBUM -->
+<section id="album">
+  <p class="section-tag">Galería</p>
+  <h2 class="section-title">Nuestros <em>momentos</em></h2>
+
+      <!-- MOSAICO: 3 fotos destacadas -->
+  <div class="album-mosaic fade-in-up">
+    <div class="mosaic-main" onclick="openLightbox(this)">
+      <img src="fotos/embarazo.jpg" alt="Sesión de embarazo" loading="lazy">
+    </div>
+    <div class="mosaic-side" onclick="openLightbox(this)">
+      <img src="fotos/bebe-jardin.jpg" alt="Con el bebé" loading="lazy">
+    </div>
+    <div class="mosaic-side" onclick="openLightbox(this)">
+      <img src="fotos/nacimiento.jpg" alt="El nacimiento" loading="lazy">
+    </div>
+  </div>
+
+  <!-- CARRUSEL: las 26 fotos restantes -->
+  <div class="carousel-wrap fade-in-up" style="margin-top:8px;">
+    <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/lago-cristal.jpg')"><img src="fotos/lago-cristal.jpg" alt="Lago cristalino" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/mate-paisaje.jpg')"><img src="fotos/mate-paisaje.jpg" alt="Mate con vista" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/playa-tailandia.jpg')"><img src="fotos/playa-tailandia.jpg" alt="Tailandia" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/playa-brasil.jpg')"><img src="fotos/playa-brasil.jpg" alt="Brasil" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/fiesta-elegante.jpg')"><img src="fotos/fiesta-elegante.jpg" alt="Elegantes" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/cataratas.jpg')"><img src="fotos/cataratas.jpg" alt="Cataratas" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/bariloche.jpg')"><img src="fotos/bariloche.jpg" alt="Bariloche" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/kayak.jpg')"><img src="fotos/kayak.jpg" alt="Kayak" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/kayak2.jpg')"><img src="fotos/kayak2.jpg" alt="Kayak lago" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/moto.jpg')"><img src="fotos/moto.jpg" alt="En moto" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/salinas.jpg')"><img src="fotos/salinas.jpg" alt="Salinas" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/lago-azul.jpg')"><img src="fotos/lago-azul.jpg" alt="Lago azul" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/lago-montaña.jpg')"><img src="fotos/lago-montaña.jpg" alt="Lago montaña" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/atardecer-lago.jpg')"><img src="fotos/atardecer-lago.jpg" alt="Atardecer" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/playa.jpg')"><img src="fotos/playa.jpg" alt="Playa" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/dunas.jpg')"><img src="fotos/dunas.jpg" alt="Dunas" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/rio-sierras.jpg')"><img src="fotos/rio-sierras.jpg" alt="Río sierras" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/rio-tucuman.jpg')"><img src="fotos/rio-tucuman.jpg" alt="Río Tucumán" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/selva-cascada.jpg')"><img src="fotos/selva-cascada.jpg" alt="Selva" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/cascada.jpg')"><img src="fotos/cascada.jpg" alt="Cascada" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/jetski.jpg')"><img src="fotos/jetski.jpg" alt="Jet ski" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/mar-caribe.jpg')"><img src="fotos/mar-caribe.jpg" alt="Mar Caribe" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/familia.jpg')"><img src="fotos/familia.jpg" alt="Familia" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/peluqueria.jpg')"><img src="fotos/peluqueria.jpg" alt="Momento divertido" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/casa-nueva.jpg')"><img src="fotos/casa-nueva.jpg" alt="Casa nueva" loading="lazy"></div>
+      <div class="carousel-item" onclick="openLightboxSrc('fotos/ruta.jpg')"><img src="fotos/ruta.jpg" alt="Ruta" loading="lazy"></div>
+    </div>
+    <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+
+</section>
+
+<!-- RSVP -->
+<section id="asistencia">
+  <p class="section-tag">Confirmación</p>
+  <h2 class="section-title">¿Venís a <em>celebrar</em> con nosotros?</h2>
+
+  <div class="fade-in-up" style="max-width:560px;margin:40px auto 0;">
+    <div class="form-card" style="background:var(--smoke);padding:40px 36px;position:relative;">
+      <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--sepia);"></div>
+      <p class="form-card-title">✉️ Confirmá tu asistencia</p>
+      <p class="form-card-sub">Completá tus datos para que podamos tenerte en cuenta. Te lo agradecemos mucho 🤍</p>
+
+      <form id="form-rsvp">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" class="form-input" placeholder="Tu nombre y apellido" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Celular</label>
+          <input type="tel" class="form-input" placeholder="Ej: +54 381 000-0000" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-input" placeholder="tucorreo@email.com" required>
+        </div>
+        <button type="submit" class="form-btn" style="background:var(--sepia-dark);font-size:0.75rem;letter-spacing:0.35em;margin-top:8px;">
+          ✓ Confirmar asistencia
+        </button>
+      </form>
+
+      <div class="form-success" id="success-rsvp">
+        <em>¡Qué alegría! Ya anotamos tu confirmación 🥂</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- FORMULARIOS -->
+<div class="full-section" id="musica">
+  <p class="section-tag">Participá</p>
+  <h2 class="section-title">Tu <em>aporte</em> a la fiesta</h2>
+
+  <div class="forms-grid fade-in-up forms-full">
+
+    <!-- MÚSICA -->
+    <div class="form-card" id="musica">
+      <p class="form-card-title">🎵 Lista de Música</p>
+      <p class="form-card-sub">¿Hay una canción que no puede faltar en la pista? Sugerínos tu tema favorito.</p>
+
+      <form id="form-musica">
+        <div class="form-group">
+          <label class="form-label">Tu nombre</label>
+          <input type="text" class="form-input" placeholder="Nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Canción</label>
+          <input type="text" class="form-input" placeholder="Nombre de la canción" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Artista</label>
+          <input type="text" class="form-input" placeholder="Nombre del artista" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Por qué esta canción?</label>
+          <textarea class="form-textarea" placeholder="Contanos algo..."></textarea>
+        </div>
+        <button type="submit" class="form-btn">Enviar sugerencia</button>
+      </form>
+
+      <div class="form-success" id="success-musica">
+        <em>¡Gracias! Tu sugerencia llegó 🎶</em>
+      </div>
+    </div>
+
+    <!-- MENÚ -->
+    <div class="form-card" id="menu">
+      <p class="form-card-title">🍽 Pedidos Especiales</p>
+      <p class="form-card-sub">Si tenés alguna restricción alimentaria, avisanos con anticipación. Queremos que disfrutes la noche.</p>
+
+      <form id="form-menu">
+        <div class="form-group">
+          <label class="form-label">Tu nombre</label>
+          <input type="text" class="form-input" placeholder="Nombre completo" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Restricción alimentaria</label>
+          <select class="form-select" required>
+            <option value="" disabled selected>Seleccioná una opción</option>
+            <option value="vegetariano">Vegetariano</option>
+            <option value="vegano">Vegano</option>
+            <option value="celiaco">Celíaco / Sin TACC</option>
+            <option value="sin-lactosa">Sin lactosa</option>
+            <option value="alergia">Alergia alimentaria</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Detalles adicionales</label>
+          <textarea class="form-textarea" placeholder="Describí tu restricción o lo que necesitás..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contacto (opcional)</label>
+          <input type="text" class="form-input" placeholder="Teléfono o email">
+        </div>
+        <button type="submit" class="form-btn">Enviar pedido</button>
+      </form>
+
+      <div class="form-success" id="success-menu">
+        <em>¡Recibido! Lo tendremos en cuenta 🌿</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-names">Juli & Nico</div>
+  <p class="footer-date">11 · IV · 2026 · Tucumán</p>
+  <span class="footer-heart">✦</span>
+</footer>
+
+<script>
+  // ── COUNTDOWN ──
+  function updateCountdown() {
+    const wedding = new Date('2026-04-11T17:00:00-03:00');
+    const now = new Date();
+    const diff = wedding - now;
+
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '0';
+      document.getElementById('hours').textContent = '0';
+      document.getElementById('minutes').textContent = '0';
+      document.getElementById('seconds').textContent = '0';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+  // ── LIGHTBOX ──
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    if (img) {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+  }
+
+  function openLightboxSrc(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+
+  // ── CAROUSEL ──
+  let carouselPos = 0;
+  const track = document.getElementById('carouselTrack');
+
+  function getVisible() {
+    const w = window.innerWidth;
+    if (w < 480) return 2;
+    if (w < 700) return 3;
+    return 4;
+  }
+
+  function buildDots() {
+    const dotsEl = document.getElementById('carouselDots');
+    const total = track.children.length;
+    const vis = getVisible();
+    const pages = Math.ceil(total / vis);
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('div');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goToPage(i);
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function goToPage(page) {
+    const vis = getVisible();
+    const total = track.children.length;
+    const maxPage = Math.ceil(total / vis) - 1;
+    carouselPos = Math.max(0, Math.min(page, maxPage));
+    const itemW = track.children[0].offsetWidth + 6;
+    track.style.transform = `translateX(-${carouselPos * vis * itemW}px)`;
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === carouselPos);
+    });
+  }
+
+  function moveCarousel(dir) {
+    const vis = getVisible();
+    const total = track.children.length;
+    const maxPage = Math.ceil(total / vis) - 1;
+    goToPage(Math.max(0, Math.min(carouselPos + dir, maxPage)));
+  }
+
+  window.addEventListener('load', buildDots);
+  window.addEventListener('resize', () => { carouselPos = 0; buildDots(); goToPage(0); });
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // ── FORMS ──
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwpcZx_bUqoLeSnXvq3zNO-Zr6mYWdpeGRqMLtf3fTB2aD9D8TJFH9A49vWHIoyigoA/exec';
+
+  async function submitForm(e, formId, successId, payload) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch(err) {
+      console.log('fetch error (ignorado con no-cors):', err);
+    }
+    document.getElementById(formId).style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }
+
+  // RSVP
+  document.getElementById('form-rsvp').onsubmit = function(e) {
+    const fields = e.target.querySelectorAll('input');
+    submitForm(e, 'form-rsvp', 'success-rsvp', {
+      tipo: 'asistencia',
+      nombre: fields[0].value,
+      celular: fields[1].value,
+      email: fields[2].value
+    });
+  };
+
+  // MÚSICA
+  document.getElementById('form-musica').onsubmit = function(e) {
+    const inputs = e.target.querySelectorAll('input');
+    const textarea = e.target.querySelector('textarea');
+    submitForm(e, 'form-musica', 'success-musica', {
+      tipo: 'musica',
+      nombre: inputs[0].value,
+      cancion: inputs[1].value,
+      artista: inputs[2].value,
+      porque: textarea.value
+    });
+  };
+
+  // RESTRICCIONES
+  document.getElementById('form-menu').onsubmit = function(e) {
+    const inputs = e.target.querySelectorAll('input');
+    const select = e.target.querySelector('select');
+    const textarea = e.target.querySelector('textarea');
+    submitForm(e, 'form-menu', 'success-menu', {
+      tipo: 'restriccion',
+      nombre: inputs[0].value,
+      restriccion: select.value,
+      detalles: textarea.value,
+      contacto: inputs[1].value
+    });
+  };
+</script>
+
+</body>
+</html>
