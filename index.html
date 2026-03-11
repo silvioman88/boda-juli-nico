@@ -303,75 +303,90 @@
     filter: sepia(40%) contrast(0.9);
   }
 
-  /* ── ALBUM ── */
-  .album-grid {
+  /* ── MOSAICO 3 DESTACADAS ── */
+  .album-mosaic {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 280px 280px;
     gap: 6px;
     margin-top: 40px;
   }
-
-  @media (max-width: 500px) {
-    .album-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .album-item {
+  .mosaic-main {
+    grid-row: span 2;
     overflow: hidden;
-    background: var(--beige);
-    position: relative;
     cursor: pointer;
   }
-
-  .album-item:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
+  .mosaic-side {
+    overflow: hidden;
+    cursor: pointer;
   }
-
-  .album-item img {
-    width: 100%;
-    height: 100%;
-    min-height: 200px;
-    object-fit: cover;
-  }
-
-  .album-item:not(:first-child) {
-    aspect-ratio: 1;
-  }
-
-  .album-item img {
-    width: 100%;
-    height: 100%;
+  .mosaic-main img, .mosaic-side img {
+    width: 100%; height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.6s ease, filter 0.6s ease;
-    filter: sepia(20%);
+    transition: transform 0.6s ease, filter 0.5s ease;
+    filter: sepia(15%);
   }
-
-  .album-item:hover img {
+  .mosaic-main:hover img, .mosaic-side:hover img {
     transform: scale(1.04);
     filter: sepia(0%);
   }
+  @media (max-width: 600px) {
+    .album-mosaic {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+    }
+    .mosaic-main { grid-row: span 1; grid-column: span 2; }
+  }
 
-  .album-placeholder {
-    width: 100%;
-    aspect-ratio: 1;
+  /* ── CARRUSEL ── */
+  .carousel-wrap {
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .carousel-track {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--beige);
-    color: var(--sepia);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1rem;
-    padding: 20px;
-    text-align: center;
+    gap: 6px;
+    transition: transform 0.45s cubic-bezier(.4,0,.2,1);
   }
-
-  .album-item:first-child .album-placeholder {
-    aspect-ratio: unset;
-    min-height: 300px;
+  .carousel-item {
+    flex: 0 0 calc(25% - 5px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
   }
+  @media (max-width: 700px) { .carousel-item { flex: 0 0 calc(33.33% - 4px); } }
+  @media (max-width: 480px) { .carousel-item { flex: 0 0 calc(50% - 3px); } }
+  .carousel-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    filter: sepia(15%);
+  }
+  .carousel-item:hover img { transform: scale(1.06); filter: sepia(0%); }
+  .carousel-btn {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    background: rgba(74,53,32,0.75);
+    color: #f5f0e8;
+    border: none; width: 36px; height: 36px;
+    cursor: pointer; font-size: 1.2rem; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .carousel-btn:hover { background: #4a3520; }
+  .carousel-btn.prev { left: 0; }
+  .carousel-btn.next { right: 0; }
+  .carousel-dots {
+    display: flex; justify-content: center;
+    gap: 6px; margin-top: 12px;
+  }
+  .carousel-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #d4c5a9; cursor: pointer; transition: background 0.3s;
+  }
+  .carousel-dot.active { background: #4a3520; }
 
   /* ── LIGHTBOX ── */
   .lightbox {
